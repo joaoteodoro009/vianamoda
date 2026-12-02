@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viana Moda – Biquínis, crops e xuxinhas</title>
+<meta name="description" content="Biquínis, crops e xuxinhas. Frete grátis para todo o Brasil. Pedido finalizado pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--ink:#1C1B19;--muted:#6B655C;--line:#E6E2DA;--white:#FFFFFF;--soft:#EFECE6;--err:#A2361F;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--muted)}
+button{font:inherit;color:inherit}
+img,svg{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif)}
+.it{font-family:var(--serif);font-style:italic}
+.caps{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-dark:hover{background:#3a3833;color:var(--bg)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.icon-btn{width:44px;height:44px;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;position:relative}
+
+/* topo */
+.topbar{text-align:center;padding:10px 16px;border-bottom:1px solid var(--line);font-family:var(--serif);font-style:italic;font-size:15px}
+header.site{position:sticky;top:0;z-index:30;background:rgba(247,245,240,.96);backdrop-filter:blur(6px);border-bottom:1px solid transparent}
+header.site.scrolled{border-bottom-color:var(--line)}
+.hdr{display:flex;align-items:center;gap:16px;height:76px}
+.hdr-side{flex:1 1 0;display:flex;align-items:center;gap:4px}
+.hdr-side.right{justify-content:flex-end}
+.logo{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.32em;padding-left:.32em}
+.nav{display:flex;gap:26px;align-items:center}
+.nav>a,.nav>.has-mega>a{font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:28px 0}
+.burger{display:none}
+.badge{position:absolute;top:6px;right:4px;background:var(--ink);color:var(--bg);font-size:10px;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.has-mega{position:static}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.has-mega:hover .mega,.has-mega:focus-within .mega{opacity:1;visibility:visible;transform:none}
+.mega-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding:32px 24px 40px}
+.mega h4{margin:0 0 14px;font-weight:400}
+.mega ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mega li a{font-family:var(--serif);font-style:italic;font-size:17px}
+@media (max-width:900px){.nav{display:none}.burger{display:inline-flex}.logo{font-size:24px}}
+
+/* gavetas */
+.overlay{position:fixed;inset:0;background:rgba(28,27,25,.35);z-index:60;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.overlay.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;bottom:0;width:100%;max-width:400px;background:var(--bg);z-index:70;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.drawer.left{left:0;transform:translateX(-100%)}
+.drawer.right{right:0;transform:translateX(100%)}
+.drawer.on{transform:none}
+.drawer-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 12px 24px;border-bottom:1px solid var(--line)}
+.drawer-bd{flex:1;overflow-y:auto;padding:0 24px}
+.drawer-ft{padding:20px 24px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.m-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;padding:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-align:left}
+.m-sub{display:none;flex-direction:column;padding:4px 0 12px 12px;border-bottom:1px solid var(--line)}
+.m-sub.on{display:flex}
+.m-sub a{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--serif);font-style:italic;font-size:18px}
+.m-sub a span{font-family:var(--sans);font-style:normal;font-size:12px;color:var(--muted)}
+.m-sub a.all{font-family:var(--sans);font-style:normal;font-size:12px;text-decoration:underline}
+
+/* sacola */
+.c-item{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.c-img{width:84px;height:108px;background:var(--white);display:flex;align-items:center;justify-content:center}
+.c-info{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.c-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line)}
+.qty button{width:36px;height:36px;border:0;background:none;cursor:pointer;font-size:15px}
+.qty span{min-width:24px;text-align:center;font-size:13px}
+.link-btn{border:0;background:none;cursor:pointer;text-decoration:underline;font-size:12px;color:var(--muted);padding:8px 0}
+.empty{padding:48px 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+
+/* home */
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero a{position:relative;height:min(78vh,680px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden}
+.hero a:nth-child(1){background:var(--white)}
+.hero a:nth-child(2){background:var(--soft)}
+.hero a svg{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.hero a:hover svg{transform:scale(1.04)}
+.hero-t{font-family:var(--serif);font-style:italic;font-size:clamp(40px,5vw,58px);line-height:1}
+.hero-s{font-size:12px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero a{height:520px}}
+.sec{padding:96px 0 40px}
+.lead{font-family:var(--serif);font-size:22px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 12px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}}
+.card{display:flex;flex-direction:column;gap:6px}
+.card-img{aspect-ratio:3/4;background:var(--white);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-img svg{width:62%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card-img svg{transform:scale(1.05)}
+.tag{position:absolute;left:10px;bottom:10px;background:var(--ink);color:var(--bg);font-size:10px;letter-spacing:.1em;padding:4px 8px}
+.card-n{font-family:var(--serif);font-style:italic;font-size:16px;margin-top:6px}
+.card-p{font-size:13px;display:flex;gap:8px}
+.card-p s{color:var(--muted)}
+.dots{display:flex;gap:5px;margin-top:2px}
+.dot{width:10px;height:10px;border-radius:50%;border:1px solid #CFC9BE}
+.feat{padding:72px 0;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.feat.rev{flex-wrap:wrap-reverse}
+.feat-img{flex:1 1 420px;aspect-ratio:4/5;max-height:680px;background:var(--white);display:flex;align-items:center;justify-content:center}
+.feat-img.small{flex:0 1 380px;aspect-ratio:2/3}
+.feat-img svg{width:55%}
+.feat-txt{flex:1 1 360px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 24px}
+.feat-txt h2{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px}
+.feat-txt p{margin:0;font-size:14px;line-height:1.8;max-width:380px}
+.band{background:var(--white);padding:96px 24px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.cats{grid-template-columns:1fr}}
+.cats a{display:flex;flex-direction:column;gap:12px}
+.cats .card-img svg{width:52%}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:center;padding:56px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.perks strong{display:block;font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.perks span{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--muted)}
+@media (max-width:700px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.news{padding:80px 24px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.news form{display:flex;width:100%;max-width:380px;border:1px solid var(--ink)}
+.news input{flex:1;min-width:0;border:0;background:transparent;padding:14px 16px;font:inherit;font-size:14px}
+.news button{width:52px;border:0;background:none;cursor:pointer;font-size:18px}
+
+/* rodapé */
+footer.site{background:var(--ink);color:#E6E2DA;padding:64px 0 28px;margin-top:40px}
+.f-top{display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between}
+.f-links{display:flex;flex-direction:column;gap:12px;font-size:13px}
+.f-links a:hover{color:#fff}
+.f-brand{display:flex;flex-direction:column;gap:10px;align-items:flex-end;text-align:right}
+.f-brand .logo{font-size:56px;line-height:1}
+.f-brand span{font-size:12px;color:#B8B2A7}
+.f-bot{margin-top:48px;border-top:1px solid #3A3833;padding-top:20px;font-size:11px;color:#B8B2A7;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media (max-width:700px){.f-brand{align-items:flex-start;text-align:left}.f-brand .logo{font-size:40px}}
+
+/* loja */
+.page-h{padding:56px 0 28px;display:flex;flex-direction:column;gap:20px}
+.page-h h1{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:44px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs a{min-height:40px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid var(--line);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* produto */
+.crumb{font-size:12px;color:var(--muted);padding:24px 0}
+.crumb a{text-decoration:underline}
+.pdp{display:flex;flex-wrap:wrap;gap:56px;padding-bottom:72px}
+.pdp-gal{flex:1 1 520px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pdp-main{aspect-ratio:4/5;background:var(--white);display:flex;align-items:center;justify-content:center;position:relative}
+.pdp-main svg{width:62%}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.thumbs button{aspect-ratio:1;background:var(--white);border:1px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.thumbs button.on{border-color:var(--ink)}
+.thumbs svg{width:60%}
+.pdp-info{flex:1 1 380px;display:flex;flex-direction:column;gap:22px;min-width:0}
+@media (min-width:960px){.pdp-info{position:sticky;top:96px;align-self:flex-start}}
+.pdp-info h1{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:40px;line-height:1.1}
+.price{font-size:19px;display:flex;gap:10px;align-items:baseline}
+.price s{font-size:14px;color:var(--muted)}
+.ship{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--muted)}
+.opt{display:flex;flex-direction:column;gap:12px}
+.opt-h{display:flex;justify-content:space-between;align-items:center}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:44px;height:44px;border-radius:50%;border:1px solid transparent;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.sw.on{border-color:var(--ink)}
+.sw i{width:30px;height:30px;border-radius:50%;border:1px solid #D6D1C7;display:block}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sz{min-width:56px;height:46px;padding:0 12px;border:1px solid #D6D1C7;background:transparent;cursor:pointer;font-size:13px}
+.sz.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sz:disabled{color:#A39C90;text-decoration:line-through;cursor:not-allowed;background:repeating-linear-gradient(135deg,transparent 0 6px,#EFECE6 6px 7px)}
+.hint{font-size:12px;color:var(--muted)}
+.hint.err{color:var(--err)}
+.buy{display:flex;gap:12px}
+.buy .qty{border-color:var(--ink)}
+.buy .qty button{width:44px;height:52px}
+.buy .btn{flex:1;min-height:54px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-size:12px;letter-spacing:.12em;text-transform:uppercase;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:'+'}
+details[open] summary::after{content:'−'}
+details p{margin:12px 0 0;font-size:14px;line-height:1.8}
+
+/* finalizar */
+.co{display:flex;flex-wrap:wrap;gap:48px;padding-bottom:80px;align-items:flex-start}
+.co-form{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:36px}
+.co-sum{flex:1 1 340px;min-width:0;background:var(--white);padding:28px;display:flex;flex-direction:column;gap:14px}
+@media (min-width:960px){.co-sum{position:sticky;top:96px}}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+legend{padding:0;margin-bottom:16px;font-family:var(--serif);font-style:italic;font-size:26px;display:flex;align-items:center;gap:12px}
+legend b{font-family:var(--sans);font-style:normal;font-weight:400;font-size:12px;width:26px;height:26px;border-radius:50%;border:1px solid var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.row{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.row.r3{grid-template-columns:2fr 1fr 1fr}
+@media (max-width:600px){.row,.row.r3{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.f label em{font-style:normal;color:var(--muted);text-transform:none;letter-spacing:0}
+.f input,.f select,.f textarea{width:100%;min-height:48px;border:1px solid #CFC9BE;background:var(--white);padding:12px 14px;font:inherit;font-size:15px;color:var(--ink);border-radius:0}
+.f textarea{min-height:90px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink)}
+.f.bad input,.f.bad select{border-color:var(--err)}
+.f .msg{font-size:12px;color:var(--err);min-height:0}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{position:relative}.f label.choice{text-transform:none;letter-spacing:0;font-size:14px}
+.choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.choice span{display:flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid #CFC9BE;background:var(--white);font-size:14px}
+.choice input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.choice input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.6}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink);flex:none}
+.s-item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;font-size:13px}
+.s-item .c-img{width:56px;height:72px}
+.s-tot{display:flex;justify-content:space-between;font-size:14px}
+.s-tot.big{font-size:18px;border-top:1px solid var(--line);padding-top:14px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;width:100%}
+.wa:hover{background:#3a3833}
+.notice{font-size:12px;color:var(--muted);line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:14px 22px;font-size:13px;opacity:0;transition:opacity .25s,transform .25s;z-index:90;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.center-page{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:80px 24px}
+.center-page h1{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:46px}
+.center-page p{margin:0;font-size:15px;line-height:1.8;max-width:520px}
+.box{border:1px dashed #B8B2A7;padding:24px 32px;display:flex;flex-direction:column;gap:8px;font-size:14px;text-align:left}
+.fade{animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar"></div>
+
+<header class="site" id="hdr">
+<div class="wrap hdr">
+<div class="hdr-side">
+<button class="icon-btn burger" data-open-menu aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav class="nav" aria-label="Menu principal" id="nav"></nav>
+</div>
+<a href="#inicio" class="logo" aria-label="Viana Moda, página inicial">VIANA</a>
+<div class="hdr-side right">
+<a href="#loja" class="icon-btn" aria-label="Ver loja"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+<button class="icon-btn" data-open-cart aria-label="Abrir sacola"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="badge" hidden>0</span></button>
+</div>
+</div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site">
+<div class="wrap">
+<div class="f-top">
+<nav class="f-links" aria-label="Rodapé">
+<a href="#sobre">Sobre a Viana</a>
+<a href="#info">Entrega e informações</a>
+<a href="#info">Guia de medidas</a>
+<a href="#info">Trocas e devoluções</a>
+<a href="#info">Política de privacidade</a>
+<a id="f-whats" href="#" target="_blank" rel="noopener">Contato pelo WhatsApp</a>
+</nav>
+<div class="f-brand">
+<span class="logo">VIANA</span>
+<span id="f-frete"></span>
+<span>Pedidos finalizados pelo WhatsApp · Pix e cartão</span>
+<span>Instagram @[SEU PERFIL]</span>
+</div>
+</div>
+<div class="f-bot">
+<span>© <span id="ano"></span> Viana Moda · CNPJ [00.000.000/0000-00]</span>
+<span>[Cidade – UF]</span>
+</div>
+</div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer left" id="menu" aria-label="Menu do site" aria-hidden="true">
+<div class="drawer-hd"><span class="logo" style="font-size:22px">VIANA</span><button class="icon-btn" data-close aria-label="Fechar menu" style="font-size:26px">×</button></div>
+<div class="drawer-bd" id="menu-bd"></div>
+</aside>
+
+<aside class="drawer right" id="cart" aria-label="Sacola" aria-hidden="true">
+<div class="drawer-hd"><span class="it" style="font-size:26px">Sua sacola</span><button class="icon-btn" data-close aria-label="Fechar sacola" style="font-size:26px">×</button></div>
+<div class="drawer-bd" id="cart-bd"></div>
+<div class="drawer-ft" id="cart-ft"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO DA LOJA  –  é aqui que se altera quase tudo
+   ===================================================================== */
+
+// Número da dona: 55 + DDD + número, só dígitos. Ex.: 5531999990000
+const WHATSAPP = '5500000000000';
+
+const FRETE = 'Frete grátis para todo o Brasil';
+
+// Cores disponíveis na loja (nome: código da cor)
+const CORES = {
+  'Preto': '#1C1B19', 'Branco': '#FFFFFF', 'Areia': '#D9C7A8', 'Terracota': '#B5614A',
+  'Azul': '#2F4A6B', 'Verde': '#5E6B4E', 'Rosa': '#D8A7A0'
+};
+
+const CATEGORIAS = [
+  { id: 'biquinis', nome: 'Biquínis', tipo: 'b' },
+  { id: 'crops', nome: 'Crops', tipo: 'c' },
+  { id: 'xuxinhas', nome: 'Xuxinhas', tipo: 'x' }
+];
+
+/* PRODUTOS
+   - preco: valor atual. precoDe: valor antigo (só para peças em promoção).
+   - estoque: para cada cor, a lista de tamanhos DISPONÍVEIS.
+     Tamanho que não está na lista aparece riscado (esgotado).
+   - Os preços abaixo são apenas exemplos. */
+const PRODUTOS = [
+  { id: 'marina', nome: 'Biquíni Marina', cat: 'biquinis', preco: 189.90, novo: true,
+    descricao: 'Top cortininha com regulagem e calcinha de amarrar. Tecido com proteção UV e forro duplo.',
+    tamanhos: ['PP', 'P', 'M', 'G', 'GG'],
+    estoque: { 'Preto': ['P', 'M', 'G'], 'Areia': ['PP', 'P', 'M', 'G'], 'Terracota': ['M', 'G'] } },
+  { id: 'coral', nome: 'Biquíni Coral', cat: 'biquinis', preco: 199.90, novo: true,
+    descricao: 'Top triângulo com bojo removível e calcinha de lacinho lateral.',
+    tamanhos: ['PP', 'P', 'M', 'G', 'GG'],
+    estoque: { 'Terracota': ['P', 'M', 'G', 'GG'], 'Rosa': ['PP', 'P', 'M'] } },
+  { id: 'onda', nome: 'Biquíni Onda', cat: 'biquinis', preco: 139.90, precoDe: 189.90,
+    descricao: 'Top faixa com alça removível e calcinha de cintura média.',
+    tamanhos: ['P', 'M', 'G'],
+    estoque: { 'Preto': ['M'], 'Azul': ['P', 'G'] } },
+  { id: 'mare', nome: 'Biquíni Maré', cat: 'biquinis', preco: 149.90, precoDe: 199.90,
+    descricao: 'Modelagem clássica com tiras finas e acabamento delicado.',
+    tamanhos: ['P', 'M', 'G'],
+    estoque: { 'Azul': ['M', 'G'], 'Verde': ['P'] } },
+  { id: 'areia', nome: 'Crop Areia', cat: 'crops', preco: 129.90, novo: true,
+    descricao: 'Crop de alcinha com tecido leve e caimento fluido. Da praia para a cidade.',
+    tamanhos: ['P', 'M', 'G'],
+    estoque: { 'Branco': ['P', 'M', 'G'], 'Areia': ['P', 'M'] } },
+  { id: 'duna', nome: 'Crop Duna', cat: 'crops', preco: 99.90, precoDe: 129.90,
+    descricao: 'Crop canelado ajustado ao corpo, com decote reto.',
+    tamanhos: ['P', 'M', 'G'],
+    estoque: { 'Preto': ['P', 'G'], 'Azul': ['M'] } },
+  { id: 'brisa', nome: 'Xuxinha Brisa', cat: 'xuxinhas', preco: 39.90, novo: true,
+    descricao: 'Xuxinha maxi macia. Prende o cabelo sem marcar, embaraçar ou quebrar os fios.',
+    tamanhos: ['Único'],
+    estoque: { 'Preto': ['Único'], 'Terracota': ['Único'], 'Areia': ['Único'], 'Azul': [] } },
+  { id: 'concha', nome: 'Xuxinha Concha', cat: 'xuxinhas', preco: 29.90, precoDe: 39.90,
+    descricao: 'Xuxinha média com acabamento acetinado.',
+    tamanhos: ['Único'],
+    estoque: { 'Branco': ['Único'], 'Rosa': ['Único'] } }
+];
+
+/* =====================================================================
+   A partir daqui é o funcionamento do site
+   ===================================================================== */
+
+const $ = (s, el = document) => el.querySelector(s);
+const app = $('#app');
+const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const catOf = (p) => CATEGORIAS.find((c) => c.id === p.cat);
+const prod = (id) => PRODUTOS.find((p) => p.id === id);
+const coresDe = (p) => Object.keys(p.estoque);
+const temEstoque = (p) => coresDe(p).some((c) => p.estoque[c].length);
+const whatsLink = (txt) => 'https://wa.me/' + WHATSAPP + (txt ? '?text=' + encodeURIComponent(txt) : '');
+
+/* desenhos das peças (substituir pelas fotos em fundo branco) */
+const PATH = {
+  b: 'M24 34 L42 32 L52 60 Q38 68 26 60 Z M96 34 L78 32 L68 60 Q82 68 94 60 Z M52 60 Q60 56 68 60 M24 34 L12 30 M96 34 L108 30 M42 32 L50 12 M78 32 L70 12 M32 84 L88 84 L70 106 L50 106 Z M32 84 L22 80 M88 84 L98 80',
+  c: 'M40 18 L46 18 Q60 34 74 18 L80 18 L82 40 Q84 66 86 82 L34 82 Q36 66 38 40 Z M46 18 L44 8 M74 18 L76 8',
+  x: 'M60 22 Q72 26 78 22 Q86 32 94 36 Q94 48 100 56 Q94 66 96 76 Q86 82 80 92 Q70 92 60 98 Q50 92 40 92 Q34 82 24 76 Q26 66 20 56 Q26 48 26 36 Q34 32 42 22 Q48 26 60 22 Z M60 44 A16 16 0 1 0 60.01 44'
+};
+function art(tipo, cor) {
+  const hex = CORES[cor] || '#FFFFFF';
+  const light = hex.toUpperCase() === '#FFFFFF';
+  return '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="' + PATH[tipo] + '" fill="' + hex + '" fill-opacity="' + (light ? 1 : .9) + '" fill-rule="evenodd" stroke="' + (light ? '#B8B2A7' : '#1C1B19') + '" stroke-opacity="' + (light ? 1 : .35) + '" stroke-width=".8" stroke-linejoin="round"/></svg>';
+}
+const imgDe = (p, cor) => art(catOf(p).tipo, cor || coresDe(p)[0]);
+
+/* ---------- sacola (guardada no navegador da cliente) ---------- */
+let sacola = [];
+try { sacola = JSON.parse(localStorage.getItem('viana_sacola') || '[]').filter((i) => prod(i.id)); } catch (e) { sacola = []; }
+function salvar() { try { localStorage.setItem('viana_sacola', JSON.stringify(sacola)); } catch (e) {} atualizarBadge(); }
+const totalItens = () => sacola.reduce((s, i) => s + i.qtd, 0);
+const subtotal = () => sacola.reduce((s, i) => s + prod(i.id).preco * i.qtd, 0);
+function atualizarBadge() { const b = $('#badge'); const n = totalItens(); b.textContent = n; b.hidden = !n; }
+function addSacola(id, cor, tam, qtd) {
+  const it = sacola.find((i) => i.id === id && i.cor === cor && i.tam === tam);
+  if (it) it.qtd += qtd; else sacola.push({ id, cor, tam, qtd });
+  salvar(); renderSacola(); abrir('cart');
+}
+
+function renderSacola() {
+  const bd = $('#cart-bd'), ft = $('#cart-ft');
+  if (!sacola.length) {
+    bd.innerHTML = '<div class="empty"><span class="it" style="font-size:22px">Sua sacola está vazia</span><a class="btn" href="#loja">Ver a loja</a></div>';
+    ft.hidden = true; return;
+  }
+  ft.hidden = false;
+  bd.innerHTML = sacola.map((i, n) => {
+    const p = prod(i.id);
+    return '<div class="c-item"><a class="c-img" href="#produto-' + p.id + '">' + imgDe(p, i.cor).replace('<svg', '<svg width="70%"') + '</a>' +
+      '<div class="c-info"><a class="it" style="font-size:17px" href="#produto-' + p.id + '">' + esc(p.nome) + '</a>' +
+      '<span style="color:var(--muted)">Cor: ' + esc(i.cor) + ' · Tam: ' + esc(i.tam) + '</span>' +
+      '<span>' + brl(p.preco * i.qtd) + '</span>' +
+      '<div class="c-row"><div class="qty"><button data-cdec="' + n + '" aria-label="Diminuir">−</button><span>' + i.qtd + '</span><button data-cinc="' + n + '" aria-label="Aumentar">+</button></div>' +
+      '<button class="link-btn" data-crm="' + n + '">Remover</button></div></div></div>';
+  }).join('');
+  ft.innerHTML = '<div class="s-tot"><span>Subtotal</span><span>' + brl(subtotal()) + '</span></div>' +
+    '<div class="s-tot"><span>Frete</span><span>Grátis</span></div>' +
+    '<a class="btn btn-dark" href="#finalizar">Finalizar pedido</a>' +
+    '<button class="link-btn" data-close style="align-self:center">Continuar comprando</button>';
+}
+
+/* ---------- gavetas ---------- */
+function abrir(id) {
+  fechar();
+  $('#' + id).classList.add('on'); $('#' + id).setAttribute('aria-hidden', 'false');
+  $('#overlay').classList.add('on'); document.body.style.overflow = 'hidden';
+}
+function fechar() {
+  ['menu', 'cart'].forEach((id) => { $('#' + id).classList.remove('on'); $('#' + id).setAttribute('aria-hidden', 'true'); });
+  $('#overlay').classList.remove('on'); document.body.style.overflow = '';
+}
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+
+/* ---------- menus ---------- */
+function renderMenus() {
+  const nav = $('#nav');
+  const mega = CATEGORIAS.map((c) => '<div><h4 class="caps">' + c.nome + '</h4><ul>' +
+    PRODUTOS.filter((p) => p.cat === c.id).map((p) => '<li><a href="#produto-' + p.id + '">' + esc(p.nome) + '</a></li>').join('') +
+    '<li><a href="#loja-' + c.id + '" style="font-family:var(--sans);font-style:normal;font-size:12px;text-decoration:underline">Ver todos</a></li></ul></div>').join('');
+  nav.innerHTML = '<div class="has-mega"><a href="#loja">Loja</a><div class="mega"><div class="wrap mega-in">' + mega +
+    '<div><h4 class="caps">Destaques</h4><ul><li><a href="#loja-promocao">Promoção</a></li><li><a href="#loja-novidades">Novidades</a></li><li><a href="#loja">Ver tudo</a></li></ul></div></div></div></div>' +
+    CATEGORIAS.map((c) => '<a href="#loja-' + c.id + '">' + c.nome + '</a>').join('') +
+    '<a href="#loja-promocao">Promoção</a><a href="#sobre">Sobre</a>';
+
+  $('#menu-bd').innerHTML = '<a class="m-link" href="#inicio">Início</a>' +
+    CATEGORIAS.map((c, n) => '<button class="m-link" data-grp="' + c.id + '" aria-expanded="' + (n === 0) + '">' + c.nome + '<span>' + (n === 0 ? '−' : '+') + '</span></button>' +
+      '<div class="m-sub' + (n === 0 ? ' on' : '') + '" id="grp-' + c.id + '">' +
+      PRODUTOS.filter((p) => p.cat === c.id).map((p) => '<a href="#produto-' + p.id + '">' + esc(p.nome) + '<span>' + brl(p.preco) + '</span></a>').join('') +
+      '<a class="all" href="#loja-' + c.id + '">Ver todos</a></div>').join('') +
+    '<a class="m-link" href="#loja-promocao">Promoção</a>' +
+    '<a class="m-link" href="#sobre">Sobre</a>' +
+    '<a class="m-link" href="#info">Entrega e informações</a>' +
+    '<a class="m-link" href="' + whatsLink() + '" target="_blank" rel="noopener">Contato / WhatsApp</a>' +
+    '<p class="it" style="font-size:16px;color:var(--muted);margin:24px 0">' + FRETE + '</p>';
+}
+
+/* ---------- componentes ---------- */
+function card(p) {
+  return '<a class="card" href="#produto-' + p.id + '"><div class="card-img">' + imgDe(p) +
+    (p.precoDe ? '<span class="tag">PROMO</span>' : (!temEstoque(p) ? '<span class="tag">ESGOTADO</span>' : '')) + '</div>' +
+    '<span class="card-n">' + esc(p.nome) + '</span>' +
+    '<span class="card-p">' + (p.precoDe ? '<s>' + brl(p.precoDe) + '</s>' : '') + brl(p.preco) + '</span>' +
+    '<span class="dots">' + coresDe(p).map((c) => '<i class="dot" title="' + esc(c) + '" style="background:' + CORES[c] + '"></i>').join('') + '</span></a>';
+}
+
+/* ---------- páginas ---------- */
+function pHome() {
+  const novos = PRODUTOS.filter((p) => p.novo).slice(0, 4);
+  const promos = PRODUTOS.filter((p) => p.precoDe).slice(0, 4);
+  const cropD = prod('areia'), xuxD = prod('brisa');
+  app.innerHTML =
+  '<section class="hero">' +
+    '<a href="#loja-biquinis"><span style="display:block;width:min(260px,60%)">' + art('b', 'Terracota') + '</span><span class="hero-t">Biquínis</span><span class="hero-s">Descobrir coleção</span></a>' +
+    '<a href="#loja-crops"><span style="display:block;width:min(260px,60%)">' + art('c', 'Areia') + '</span><span class="hero-t">o verão é seu</span><span class="hero-s">Ver crops</span></a>' +
+  '</section>' +
+  '<div class="wrap">' +
+    '<section class="sec fade"><p class="lead">Sol, mar e <em>leveza</em>. Peças feitas para acompanhar o seu verão.</p><div class="grid">' + novos.map(card).join('') + '</div></section>' +
+    '<section class="feat"><a class="feat-img" href="#produto-' + cropD.id + '">' + imgDe(cropD) + '</a><div class="feat-txt"><h2>novidade: ' + esc(cropD.nome.toLowerCase()) + '</h2><p>' + esc(cropD.descricao) + '</p><a class="btn" href="#produto-' + cropD.id + '">Comprar agora</a></div></section>' +
+    '<section class="feat rev"><div class="feat-txt"><h2>' + esc(xuxD.nome.toLowerCase()) + '</h2><p>' + esc(xuxD.descricao) + '</p><a class="btn" href="#produto-' + xuxD.id + '">Comprar agora</a></div><a class="feat-img small" href="#produto-' + xuxD.id + '">' + imgDe(xuxD) + '</a></section>' +
+    '<section class="sec" style="padding-top:24px"><h2 class="serif" style="font-weight:400;font-size:22px;margin:0 0 28px">Promoção! <em>últimos tamanhos disponíveis</em></h2><div class="grid">' + promos.map(card).join('') + '</div>' +
+    '<div style="text-align:center;margin-top:32px"><a class="btn" href="#loja-promocao">Ver todas</a></div></section>' +
+  '</div>' +
+  '<section class="band"><span style="display:block;width:min(320px,70%)"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M10 12 L110 12 L84 48 L36 48 Z M10 12 L2 8 M110 12 L118 8" fill="#2F4A6B" fill-opacity=".9" stroke="#1C1B19" stroke-opacity=".35" stroke-width=".5"/></svg></span><p class="it" style="margin:0;font-size:26px">biquínis que vestem bem do PP ao GG</p><a class="btn" href="#loja-biquinis">Ver biquínis</a></section>' +
+  '<div class="wrap"><section class="sec"><h2 class="caps" style="font-weight:400;margin:0 0 28px">Mais desejados</h2><div class="cats">' +
+    CATEGORIAS.map((c) => '<a href="#loja-' + c.id + '"><div class="card-img">' + art(c.tipo, c.tipo === 'b' ? 'Preto' : c.tipo === 'c' ? 'Branco' : 'Rosa') + '</div><span class="caps">' + c.nome + ' →</span></a>').join('') +
+  '</div></section>' +
+  '<section class="perks"><div><strong>Frete grátis</strong><span>para todo o Brasil</span></div><div><strong>Troca fácil</strong><span>sem complicação</span></div><div><strong>WhatsApp</strong><span>pedido direto com a gente</span></div><div><strong>Pix e cartão</strong><span>como preferir</span></div></section></div>' +
+  '<section class="news"><p class="serif" style="margin:0;font-size:22px">Cadastre-se e ganhe <em>10% off</em> na primeira compra</p><form data-news><label class="sr" for="news-email">E-mail</label><input id="news-email" type="email" required placeholder="Seu e-mail"><button aria-label="Cadastrar">→</button></form></section>';
+}
+
+function pLoja(filtro) {
+  const tabs = [['', 'Todos'], ...CATEGORIAS.map((c) => [c.id, c.nome]), ['promocao', 'Promoção'], ['novidades', 'Novidades']];
+  let lista = PRODUTOS, titulo = 'A loja';
+  const cat = CATEGORIAS.find((c) => c.id === filtro);
+  if (cat) { lista = PRODUTOS.filter((p) => p.cat === filtro); titulo = cat.nome; }
+  else if (filtro === 'promocao') { lista = PRODUTOS.filter((p) => p.precoDe); titulo = 'Promoção'; }
+  else if (filtro === 'novidades') { lista = PRODUTOS.filter((p) => p.novo); titulo = 'Novidades'; }
+  app.innerHTML = '<div class="wrap fade"><div class="page-h"><h1>' + titulo + '</h1><nav class="tabs" aria-label="Filtrar">' +
+    tabs.map(([id, n]) => '<a href="#loja' + (id ? '/' + id : '') + '"' + ((filtro || '') === id ? ' class="on" aria-current="page"' : '') + '>' + n + '</a>').join('') +
+    '</nav><span class="hint">' + lista.length + (lista.length === 1 ? ' peça' : ' peças') + '</span></div>' +
+    '<div class="grid" style="padding-bottom:72px">' + lista.map(card).join('') + '</div></div>';
+}
+
+let ps = {};
+function pProduto(id) {
+  const p = prod(id);
+  if (!p) return pNaoEncontrado();
+  if (ps.id !== id) {
+    const cor = coresDe(p).find((c) => p.estoque[c].length) || coresDe(p)[0];
+    ps = { id, cor, tam: p.tamanhos.length === 1 && p.estoque[cor].includes(p.tamanhos[0]) ? p.tamanhos[0] : null, qtd: 1, erro: false };
+  }
+  const c = catOf(p), disp = p.estoque[ps.cor] || [];
+  const outros = PRODUTOS.filter((o) => o.id !== p.id).sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 4);
+  app.innerHTML = '<div class="wrap"><nav class="crumb" aria-label="Caminho"><a href="#inicio">Início</a> / <a href="#loja-' + c.id + '">' + c.nome + '</a> / ' + esc(p.nome) + '</nav>' +
+  '<div class="pdp"><div class="pdp-gal"><div class="pdp-main">' + imgDe(p, ps.cor) + (p.precoDe ? '<span class="tag">PROMO</span>' : '') + '</div>' +
+    '<div class="thumbs">' + coresDe(p).slice(0, 4).map((cor) => '<button data-cor="' + esc(cor) + '" class="' + (cor === ps.cor ? 'on' : '') + '" aria-label="Ver na cor ' + esc(cor) + '">' + imgDe(p, cor) + '</button>').join('') + '</div></div>' +
+  '<div class="pdp-info"><span class="caps" style="color:var(--muted)">' + c.nome + '</span><h1>' + esc(p.nome) + '</h1>' +
+    '<div class="price">' + brl(p.preco) + (p.precoDe ? ' <s>' + brl(p.precoDe) + '</s>' : '') + '</div>' +
+    '<span class="ship">' + FRETE + '</span>' +
+    '<div class="opt"><span class="caps">Cor: <b style="font-weight:500">' + esc(ps.cor) + '</b></span><div class="swatches">' +
+      coresDe(p).map((cor) => '<button class="sw' + (cor === ps.cor ? ' on' : '') + '" data-cor="' + esc(cor) + '" aria-label="' + esc(cor) + (p.estoque[cor].length ? '' : ', esgotada') + '" aria-pressed="' + (cor === ps.cor) + '"><i style="background:' + CORES[cor] + (p.estoque[cor].length ? '' : ';opacity:.35') + '"></i></button>').join('') +
+    '</div></div>' +
+    '<div class="opt"><div class="opt-h"><span class="caps">Tamanho' + (ps.tam ? ': <b style="font-weight:500">' + esc(ps.tam) + '</b>' : '') + '</span><a href="#info" class="hint" style="text-decoration:underline">Guia de medidas</a></div><div class="sizes">' +
+      p.tamanhos.map((t) => { const ok = disp.includes(t); return '<button class="sz' + (t === ps.tam ? ' on' : '') + '" data-tam="' + esc(t) + '"' + (ok ? '' : ' disabled') + ' aria-label="' + (ok ? 'Tamanho ' + t : t + ' esgotado') + '" aria-pressed="' + (t === ps.tam) + '">' + esc(t) + '</button>'; }).join('') +
+    '</div><span class="hint' + (ps.erro ? ' err' : '') + '">' + (disp.length ? (ps.erro ? 'Escolha um tamanho para continuar.' : 'Tamanho riscado = esgotado nesta cor.') : 'Esta cor está esgotada. Escolha outra cor.') + '</span></div>' +
+    '<div class="buy"><div class="qty"><button data-q="-1" aria-label="Diminuir quantidade">−</button><span>' + ps.qtd + '</span><button data-q="1" aria-label="Aumentar quantidade">+</button></div>' +
+    '<button class="btn btn-dark" data-add' + (disp.length ? '' : ' disabled') + '>' + (disp.length ? 'Adicionar à sacola' : 'Esgotado') + '</button></div>' +
+    '<div><details open><summary>Descrição</summary><p>' + esc(p.descricao) + '</p></details>' +
+    '<details><summary>Cuidados com a peça</summary><p>Lavar à mão com água fria e sabão neutro. Não torcer, não usar alvejante e secar à sombra. Após o mar ou a piscina, enxágue em água doce.</p></details>' +
+    '<details><summary>Entrega e trocas</summary><p>' + FRETE + '. O pedido é finalizado pelo WhatsApp, onde combinamos o pagamento e enviamos o código de rastreio.</p></details></div>' +
+  '</div></div>' +
+  '<section style="padding:24px 0 72px"><h2 class="serif" style="font-weight:400;font-size:22px;margin:0 0 24px">Você também vai <em>gostar</em></h2><div class="grid">' + outros.map(card).join('') + '</div></section></div>';
+}
+
+function pFinalizar() {
+  if (!sacola.length) {
+    app.innerHTML = '<div class="center-page fade"><h1>Sua sacola está vazia</h1><p>Escolha suas peças e volte aqui para finalizar o pedido.</p><a class="btn" href="#loja">Ver a loja</a></div>';
+    return;
+  }
+  const choice = (name, vals, req) => '<div class="choices" role="radiogroup">' + vals.map((v, n) => '<label class="choice"><input type="radio" name="' + name + '" value="' + v + '"' + (n === 0 && req ? ' checked' : '') + '><span>' + v + '</span></label>').join('') + '</div>';
+  const f = (id, label, attrs, half) => '<div class="f" id="f-' + id + '"><label for="' + id + '">' + label + '</label><input id="' + id + '" name="' + id + '" ' + (attrs || '') + '><span class="msg" id="m-' + id + '"></span></div>';
+  app.innerHTML = '<div class="wrap fade"><div class="page-h"><h1>Finalizar pedido</h1><span class="hint">Preencha seus dados. Ao final, o pedido completo abre no WhatsApp para você enviar.</span></div>' +
+  '<div class="co"><form class="co-form" id="form" novalidate>' +
+    '<fieldset><legend><b>1</b>Seus dados</legend>' +
+      f('nome', 'Nome completo', 'autocomplete="name" required') +
+      '<div class="row">' + f('cpf', 'CPF', 'inputmode="numeric" placeholder="000.000.000-00" maxlength="14" required') + f('tel', 'WhatsApp', 'type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 00000-0000" maxlength="15" required') + '</div>' +
+      f('email', 'E-mail <em>(opcional)</em>', 'type="email" autocomplete="email"') +
+    '</fieldset>' +
+    '<fieldset><legend><b>2</b>Endereço de entrega</legend>' +
+      '<div class="row">' + f('cep', 'CEP', 'inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required') + '<div class="f" style="justify-content:flex-end"><span class="hint" id="cep-hint" style="padding-bottom:14px">Digite o CEP e o endereço é preenchido.</span></div></div>' +
+      f('rua', 'Rua / Avenida', 'autocomplete="address-line1" required') +
+      '<div class="row">' + f('numero', 'Número', 'inputmode="numeric" required') + f('comp', 'Complemento <em>(opcional)</em>', 'autocomplete="address-line2" placeholder="Apto, bloco, casa"') + '</div>' +
+      f('bairro', 'Bairro', 'required') +
+      '<div class="row r3">' + f('cidade', 'Cidade', 'autocomplete="address-level2" required') + f('uf', 'Estado', 'maxlength="2" autocomplete="address-level1" placeholder="UF" required style="text-transform:uppercase"') + '<span></span></div>' +
+      f('ref', 'Ponto de referência <em>(opcional)</em>', '') +
+    '</fieldset>' +
+    '<fieldset><legend><b>3</b>Entrega e pagamento</legend>' +
+      '<div class="f"><span class="caps" style="font-size:12px">Forma de entrega</span>' + choice('entrega', ['Correios', 'Motoboy (minha cidade)', 'Retirar pessoalmente'], true) + '</div>' +
+      '<div class="f"><span class="caps" style="font-size:12px">Pagamento preferido</span>' + choice('pagamento', ['Pix', 'Cartão de crédito', 'Cartão de débito'], true) + '</div>' +
+    '</fieldset>' +
+    '<fieldset><legend><b>4</b>Suas medidas <em class="hint" style="font-family:var(--sans);font-style:normal">(opcional)</em></legend>' +
+      '<p class="hint" style="margin:-8px 0 0">Ajuda a dona a confirmar se o tamanho escolhido vai vestir bem. Medidas em centímetros.</p>' +
+      '<div class="row r3">' + f('busto', 'Busto (cm)', 'inputmode="decimal" placeholder="Ex.: 88"') + f('cintura', 'Cintura (cm)', 'inputmode="decimal" placeholder="Ex.: 68"') + f('quadril', 'Quadril (cm)', 'inputmode="decimal" placeholder="Ex.: 96"') + '</div>' +
+      '<div class="f"><label for="obs">Observações <em>(opcional)</em></label><textarea id="obs" name="obs" placeholder="Ex.: é para presente"></textarea></div>' +
+    '</fieldset>' +
+    '<div class="f" id="f-lgpd"><label class="check" for="lgpd" style="text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="lgpd"> <span>Li e aceito a <a href="#info" style="text-decoration:underline">Política de Privacidade</a>. Autorizo o envio dos meus dados para a Viana Moda pelo WhatsApp para processar este pedido.</span></label><span class="msg" id="m-lgpd"></span></div>' +
+  '</form>' +
+  '<aside class="co-sum" aria-label="Resumo do pedido"><span class="it" style="font-size:24px">Resumo</span>' +
+    sacola.map((i) => { const p = prod(i.id); return '<div class="s-item"><div class="c-img">' + imgDe(p, i.cor).replace('<svg', '<svg width="70%"') + '</div><div style="display:flex;flex-direction:column;gap:2px"><span class="it" style="font-size:15px">' + esc(p.nome) + '</span><span style="color:var(--muted)">' + esc(i.cor) + ' · ' + esc(i.tam) + ' · ' + i.qtd + 'x</span></div><span>' + brl(p.preco * i.qtd) + '</span></div>'; }).join('') +
+    '<div class="s-tot" style="margin-top:6px"><span>Subtotal</span><span>' + brl(subtotal()) + '</span></div><div class="s-tot"><span>Frete</span><span>Grátis</span></div>' +
+    '<div class="s-tot big"><span>Total</span><span>' + brl(subtotal()) + '</span></div>' +
+    '<button class="wa" type="submit" form="form"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1 1.8.8"/></svg>Enviar pedido pelo WhatsApp</button>' +
+    '<p class="notice">Seus dados não ficam salvos no site: eles vão direto na mensagem para o WhatsApp da loja. O pagamento é combinado na conversa.</p>' +
+    '<a href="#" data-open-cart class="link-btn" style="align-self:center">Editar sacola</a>' +
+  '</aside></div></div>';
+  ligarFormulario();
+}
+
+/* máscaras e validação */
+const so = (v) => v.replace(/\D/g, '');
+const mascara = {
+  cpf: (v) => so(v).slice(0, 11).replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'),
+  tel: (v) => { const d = so(v).slice(0, 11); return d.length > 10 ? d.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3') : d.replace(/(\d{2})(\d{0,4})(\d{0,4})/, (m, a, b, c) => '(' + a + (a.length === 2 ? ') ' : '') + b + (c ? '-' + c : '')); },
+  cep: (v) => so(v).slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2')
+};
+function cpfValido(c) {
+  c = so(c);
+  if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+  for (let t = 9; t < 11; t++) {
+    let s = 0;
+    for (let i = 0; i < t; i++) s += +c[i] * (t + 1 - i);
+    if (((s * 10) % 11) % 10 !== +c[t]) return false;
+  }
+  return true;
+}
+function erro(id, msg) { const box = $('#f-' + id), m = $('#m-' + id); if (box) box.classList.toggle('bad', !!msg); if (m) m.textContent = msg || ''; }
+
+function ligarFormulario() {
+  const form = $('#form');
+  ['cpf', 'tel', 'cep'].forEach((id) => $('#' + id).addEventListener('input', (e) => { e.target.value = mascara[id](e.target.value); erro(id, ''); }));
+  form.addEventListener('input', (e) => { if (e.target.id) erro(e.target.id, ''); });
+  $('#cep').addEventListener('input', async (e) => {
+    const cep = so(e.target.value); const hint = $('#cep-hint');
+    if (cep.length !== 8) return;
+    hint.textContent = 'Buscando endereço…';
+    try {
+      const r = await fetch('https://viacep.com.br/ws/' + cep + '/json/');
+      const d = await r.json();
+      if (d.erro) { hint.textContent = 'CEP não encontrado. Confira ou preencha o endereço.'; return; }
+      $('#rua').value = d.logradouro || ''; $('#bairro').value = d.bairro || ''; $('#cidade').value = d.localidade || ''; $('#uf').value = d.uf || '';
+      ['rua', 'bairro', 'cidade', 'uf'].forEach((id) => erro(id, ''));
+      hint.textContent = 'Endereço encontrado. Confira e informe o número.';
+      $('#numero').focus();
+    } catch (err) { hint.textContent = 'Não foi possível buscar o CEP. Preencha o endereço abaixo.'; }
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); enviarPedido(); });
+}
+
+function enviarPedido() {
+  const v = (id) => ($('#' + id)?.value || '').trim();
+  const regras = {
+    nome: () => v('nome').split(/\s+/).length < 2 ? 'Informe o nome completo.' : '',
+    cpf: () => !cpfValido(v('cpf')) ? 'CPF inválido. Confira os números.' : '',
+    tel: () => so(v('tel')).length < 10 ? 'Informe o WhatsApp com DDD.' : '',
+    email: () => v('email') && !/^\S+@\S+\.\S+$/.test(v('email')) ? 'E-mail inválido.' : '',
+    cep: () => so(v('cep')).length !== 8 ? 'Informe um CEP válido.' : '',
+    rua: () => !v('rua') ? 'Informe a rua.' : '',
+    numero: () => !v('numero') ? 'Informe o número (ou "s/n").' : '',
+    bairro: () => !v('bairro') ? 'Informe o bairro.' : '',
+    cidade: () => !v('cidade') ? 'Informe a cidade.' : '',
+    uf: () => !/^[A-Za-z]{2}$/.test(v('uf')) ? 'UF com 2 letras.' : '',
+    lgpd: () => !$('#lgpd').checked ? 'É preciso aceitar para enviar o pedido.' : ''
+  };
+  let primeiro = null;
+  Object.entries(regras).forEach(([id, fn]) => { const m = fn(); erro(id, m); if (m && !primeiro) primeiro = id; });
+  if (primeiro) { const el = $('#' + primeiro); el.focus(); el.scrollIntoView({ block: 'center' }); toast('Confira os campos destacados.'); return; }
+
+  const radio = (n) => (document.querySelector('input[name="' + n + '"]:checked') || {}).value || '';
+  const L = [];
+  L.push('*NOVO PEDIDO – VIANA MODA*', '', '*ITENS*');
+  sacola.forEach((i, n) => { const p = prod(i.id); L.push((n + 1) + '. ' + p.nome, '   Cor: ' + i.cor + ' | Tam: ' + i.tam + ' | Qtd: ' + i.qtd + ' | ' + brl(p.preco * i.qtd)); });
+  L.push('', '*Total dos produtos:* ' + brl(subtotal()), 'Frete: grátis', '');
+  L.push('*CLIENTE*', 'Nome: ' + v('nome'), 'CPF: ' + v('cpf'), 'WhatsApp: ' + v('tel'));
+  if (v('email')) L.push('E-mail: ' + v('email'));
+  L.push('', '*ENTREGA*', 'CEP: ' + v('cep'), v('rua') + ', ' + v('numero') + (v('comp') ? ' – ' + v('comp') : ''), 'Bairro: ' + v('bairro'), v('cidade') + ' – ' + v('uf').toUpperCase());
+  if (v('ref')) L.push('Referência: ' + v('ref'));
+  L.push('Forma de entrega: ' + radio('entrega'), '', '*PAGAMENTO*', 'Preferência: ' + radio('pagamento'));
+  const med = [['Busto', 'busto'], ['Cintura', 'cintura'], ['Quadril', 'quadril']].filter(([, id]) => v(id)).map(([n, id]) => n + ': ' + v(id) + ' cm');
+  if (med.length) L.push('', '*MEDIDAS DA CLIENTE*', med.join(' | '));
+  if (v('obs')) L.push('', '*Observações:* ' + v('obs'));
+  const link = whatsLink(L.join('\n'));
+  ultimoLink = link;
+  try { window.open(link, '_blank', 'noopener'); } catch (err) {}
+  sacola = []; salvar(); renderSacola();
+  location.hash = '#enviado';
+}
+let ultimoLink = '';
+
+function pEnviado() {
+  app.innerHTML = '<div class="center-page fade"><span class="it" style="font-size:20px;color:var(--muted)">obrigada!</span><h1>Seu pedido está pronto</h1><p>Abrimos o WhatsApp com o seu pedido completo. É só tocar em <b>enviar</b> na conversa. A gente responde por lá para combinar o pagamento.</p>' +
+    (ultimoLink ? '<a class="wa" style="max-width:380px;text-decoration:none" href="' + esc(ultimoLink) + '" target="_blank" rel="noopener">Abrir o WhatsApp com o pedido</a><span class="hint">Se o WhatsApp não abriu sozinho, toque no botão acima.</span>' : '') +
+    '<a class="link-btn" href="#loja">Voltar para a loja</a></div>';
+}
+function pSobre() {
+  app.innerHTML = '<div class="center-page fade"><h1>Sobre a Viana</h1><p>Esta página será desenhada na próxima etapa. Aqui vão a história da marca, os dados da empresa e os contatos.</p>' +
+    '<div class="box"><span>Razão social: [NOME DA EMPRESA]</span><span>CNPJ: [00.000.000/0000-00]</span><span>Endereço: [ENDEREÇO]</span><span>WhatsApp: [(00) 00000-0000]</span></div></div>';
+}
+function pInfo() {
+  app.innerHTML = '<div class="center-page fade"><h1>Entrega e informações</h1><p>' + FRETE + '. Esta página está em construção. Aqui vão as informações de entrega, prazos, trocas e devoluções, guia de medidas e política de privacidade.</p><a class="btn" href="#loja">Ver a loja</a></div>';
+}
+function pNaoEncontrado() {
+  app.innerHTML = '<div class="center-page"><h1>Página não encontrada</h1><a class="btn" href="#inicio">Voltar ao início</a></div>';
+}
+
+/* ---------- rotas ---------- */
+function rota() {
+  const h = decodeURIComponent(location.hash.slice(1)); const i = h.indexOf('-'); const pag = i < 0 ? h : h.slice(0, i), arg = i < 0 ? '' : h.slice(i + 1);
+  fechar();
+  if (pag !== 'produto') ps = {};
+  ({ '': pHome, inicio: pHome, loja: () => pLoja(arg), produto: () => pProduto(arg), finalizar: pFinalizar, enviado: pEnviado, sobre: pSobre, info: pInfo }[pag || ''] || pNaoEncontrado)();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- cliques ---------- */
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button,a,[data-open-cart]');
+  if (!t) { if (e.target.id === 'overlay') fechar(); return; }
+  const d = t.dataset;
+  if ('openMenu' in d) { abrir('menu'); }
+  else if ('openCart' in d) { e.preventDefault(); renderSacola(); abrir('cart'); }
+  else if ('close' in d) { fechar(); }
+  
+  else if (d.grp) {
+    const sub = $('#grp-' + d.grp), on = !sub.classList.contains('on');
+    sub.classList.toggle('on', on); t.setAttribute('aria-expanded', on); t.querySelector('span').textContent = on ? '−' : '+';
+  }
+  else if (d.cor) {
+    const p = prod(ps.id); ps.cor = d.cor; ps.erro = false;
+    const disp = p.estoque[ps.cor];
+    if (!disp.includes(ps.tam)) ps.tam = p.tamanhos.length === 1 && disp.length ? p.tamanhos[0] : null;
+    pProduto(ps.id);
+  }
+  else if (d.tam) { ps.tam = d.tam; ps.erro = false; pProduto(ps.id); }
+  else if (d.q) { ps.qtd = Math.max(1, Math.min(10, ps.qtd + +d.q)); pProduto(ps.id); }
+  else if ('add' in d) {
+    if (!ps.tam) { ps.erro = true; pProduto(ps.id); return; }
+    addSacola(ps.id, ps.cor, ps.tam, ps.qtd); ps.qtd = 1; pProduto(ps.id); abrir('cart');
+  }
+  else if (d.cinc) { sacola[+d.cinc].qtd++; salvar(); renderSacola(); }
+  else if (d.cdec) { const i = sacola[+d.cdec]; if (i.qtd > 1) i.qtd--; else sacola.splice(+d.cdec, 1); salvar(); renderSacola(); if (location.hash === '#finalizar') pFinalizar(); }
+  else if (d.crm) { sacola.splice(+d.crm, 1); salvar(); renderSacola(); if (location.hash === '#finalizar') pFinalizar(); }
+  else if (t.tagName === 'A' && /^#\w/.test(t.getAttribute('href') || '')) { fechar(); if (t.getAttribute('href') === location.hash) rota(); }
+});
+$('#overlay').addEventListener('click', fechar);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
+document.addEventListener('submit', (e) => {
+  if (e.target.matches('[data-news]')) { e.preventDefault(); e.target.outerHTML = '<p class="it" style="font-size:18px;margin:0">Obrigada! Em breve você recebe seu cupom.</p>'; }
+});
+window.addEventListener('scroll', () => $('#hdr').classList.toggle('scrolled', scrollY > 10), { passive: true });
+window.addEventListener('hashchange', rota);
+
+/* ---------- início ---------- */
+$('#topbar').textContent = FRETE;
+$('#f-frete').textContent = FRETE;
+$('#ano').textContent = new Date().getFullYear();
+$('#f-whats').href = whatsLink('Olá! Vim pelo site da Viana Moda.');
+renderMenus(); renderSacola(); atualizarBadge(); rota();
+</script>
+</body>
+</html>
